@@ -1,0 +1,56 @@
+<ui:composition
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:f="http://xmlns.jcp.org/jsf/core"
+    xmlns:p="http://primefaces.org/ui">
+
+    <p:dialog header="Add Game"
+              id="addGameDialog"
+              widgetVar="addGameDialog"
+              modal="true"
+              width="600"
+              height="400"
+              closable="true">
+
+        <p:panelGrid id="addGameGrid" columns="2" cellpadding="5">
+
+            <p:outputLabel for="title" value="Game Title:" />
+            <p:inputText id="title" value="#{games.gameOnUi.title}" />
+
+            <p:outputLabel for="publisher" value="Publisher:" />
+            <p:inputText id="publisher" value="#{games.gameOnUi.publisher}" />
+
+            <p:outputLabel for="releaseYear" value="Release Year:" />
+            <h:panelGroup>
+                <p:inputText id="releaseYear" value="#{games.gameOnUi.releaseYear}" />
+                <p:message for="releaseYear" style="color:red" display="text" />
+            </h:panelGroup>
+
+            <p:outputLabel for="genre" value="Genre:" />
+            <p:inputText id="genre" value="#{games.gameOnUi.genre}" />
+
+            <p:outputLabel for="platform" value="Platform:" />
+            <p:inputText id="platform" value="#{games.gameOnUi.platform}" />
+
+            <p:outputLabel for="details" value="Details:" />
+            <p:inputTextarea id="details" value="#{games.gameOnUi.details}" />
+
+        </p:panelGrid>
+
+        <br/>
+
+        <p:commandButton value="Add"
+                         actionListener="#{games.addGameFromUi()}"
+                         process="addGameDialog"
+                         update=":mainForm:gamesTable :mainForm:addGameGrid"
+                         oncomplete="if (!args.validationFailed) PF('addGameDialog').hide()" />
+
+        <p:commandButton value="Cancel"
+                         actionListener="#{games.clearGameOnUi()}"
+                         process="@this"
+                         update=":mainForm:addGameGrid"
+                         onclick="PF('addGameDialog').hide()" />
+    </p:dialog>
+
+</ui:composition>

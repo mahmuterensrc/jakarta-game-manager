@@ -1,0 +1,50 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui">
+
+    <p:dialog header="Game Details"
+              id="detailsDialog"
+              widgetVar="detailsDialog"
+              modal="true"
+              width="800"
+              height="400"
+              closable="true">
+
+        <h:panelGroup id="detailContent">
+
+            <p:panelGrid columns="6">
+                <h:outputText value="Game Title:" style="font-weight: bold;" />
+                <h:outputText value="#{games.gameOnTable.title}" />
+
+                <h:outputText value="Publisher:" style="font-weight: bold;" />
+                <h:outputText value="#{games.gameOnTable.publisher}" />
+
+                <h:outputText value="Release Year:" style="font-weight: bold;" />
+                <h:outputText value="#{games.gameOnTable.releaseYear}" />
+
+                <h:outputText value="Genre:" style="font-weight: bold;" />
+                <h:outputText value="#{games.gameOnTable.genre}" />
+
+                <h:outputText value="Platform:" style="font-weight: bold;" />
+                <h:outputText value="#{games.gameOnTable.platform}" />
+
+                <h:outputText value="Game ID:" style="font-weight: bold;" />
+                <h:outputText value="#{games.gameOnTable.gameId}" />
+            </p:panelGrid>
+
+            <br/>
+            <h:outputText value="Description:" style="font-weight: bold; font-size: 1.2em;" />
+            <br/>
+            <h:outputText value="#{games.gameOnTable.details}" style="white-space: pre-wrap; display: block; margin-top: 10px;" />
+
+        </h:panelGroup>
+
+        <br/><br/>
+        <p:commandButton value="Close" type="button" onclick="PF('detailsDialog').hide()" />
+
+    </p:dialog>
+
+</ui:composition>

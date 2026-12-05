@@ -1,0 +1,51 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui">
+
+    <p:dialog header="Create Tournament"
+              id="addTournamentDialog"
+              widgetVar="addTournamentDialog"
+              modal="true"
+              width="550"
+              height="400"
+              closable="true">
+
+        <h:panelGroup id="addTournamentContent">
+
+            <p:messages id="tourMsgs" showDetail="false" closable="true" />
+
+            <p:panelGrid columns="2" cellpadding="5">
+
+                <p:outputLabel for="tourName" value="Tournament Name:" />
+                <p:inputText id="tourName" value="#{games.newTournament.tournamentName}" required="true" requiredMessage="Name is required!" />
+
+                <p:outputLabel for="startDate" value="Start Date &amp; Time:" />
+                <p:datePicker id="startDate" value="#{games.newTournament.uiStartDate}" showTime="true" pattern="dd.MM.yyyy HH:mm" required="true" />
+
+                <p:outputLabel for="endDate" value="End Date &amp; Time:" />
+                <p:datePicker id="endDate" value="#{games.newTournament.uiEndDate}" showTime="true" pattern="dd.MM.yyyy HH:mm" required="true" />
+
+                <p:outputLabel for="maxCap" value="Max Capacity:" />
+                <p:spinner id="maxCap" value="#{games.newTournament.maxCapacity}" min="2" required="true" requiredMessage="Capacity is required!" />
+
+            </p:panelGrid>
+
+            <br/>
+
+            <p:commandButton value="Create"
+                             actionListener="#{games.createTournamentFromUi()}"
+                             process="addTournamentContent"
+                             update=":mainForm:addTournamentContent"
+                             oncomplete="if (!args.validationFailed) PF('addTournamentDialog').hide()" />
+
+            <p:commandButton value="Cancel"
+                             process="@this"
+                             onclick="PF('addTournamentDialog').hide()" />
+
+        </h:panelGroup>
+    </p:dialog>
+
+</ui:composition>

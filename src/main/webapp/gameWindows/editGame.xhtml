@@ -1,0 +1,58 @@
+<ui:composition
+        xmlns="http://www.w3.org/1999/xhtml"
+        xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:p="http://primefaces.org/ui">
+
+    <p:dialog header="Edit Game"
+              id="editGameDialog"
+              widgetVar="editGameDialog"
+              modal="true"
+              width="600"
+              height="400"
+              closable="true">
+
+        <p:panelGrid id="editGameGrid" columns="2" cellpadding="5">
+
+            <p:outputLabel for="editTitle" value="Game Title:" />
+            <p:inputText id="editTitle" value="#{games.gameOnUi.title}" />
+
+            <p:outputLabel for="editPublisher" value="Publisher:" />
+            <p:inputText id="editPublisher" value="#{games.gameOnUi.publisher}" />
+
+            <p:outputLabel for="editReleaseYear" value="Release Year:" />
+            <h:panelGroup>
+                <p:inputText id="editReleaseYear" value="#{games.gameOnUi.releaseYear}" />
+                <p:message for="editReleaseYear" style="color:red" display="text" />
+            </h:panelGroup>
+
+            <p:outputLabel for="editGenre" value="Genre:" />
+            <p:inputText id="editGenre" value="#{games.gameOnUi.genre}" />
+
+            <p:outputLabel for="editPlatform" value="Platform:" />
+            <p:inputText id="editPlatform" value="#{games.gameOnUi.platform}" />
+
+            <h:inputHidden id="editGameId" value="#{games.gameOnUi.gameId}" />
+
+        </p:panelGrid>
+
+        <p:fieldset legend="Details" toggleable="true" collapsed="true" style="margin-top: 15px;">
+            <p:inputTextarea id="editDetails" value="#{games.gameOnUi.details}" rows="6" style="width: 100%;" />
+        </p:fieldset>
+
+        <br/>
+
+        <p:commandButton value="Edit"
+                         actionListener="#{games.editGameFromUi()}"
+                         process="editGameDialog"
+                         update=":mainForm:gamesTable :mainForm:editGameGrid"
+                         oncomplete="if (!args.validationFailed) PF('editGameDialog').hide()" />
+
+        <p:commandButton value="Cancel"
+                         actionListener="#{games.clearGameOnUi()}"
+                         process="@this"
+                         update=":mainForm:editGameGrid"
+                         onclick="PF('editGameDialog').hide()" />
+    </p:dialog>
+
+</ui:composition>

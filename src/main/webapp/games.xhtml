@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html
+        xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+        xmlns:h="http://xmlns.jcp.org/jsf/html"
+        xmlns:f="http://xmlns.jcp.org/jsf/core"
+        xmlns:p="http://primefaces.org/ui"
+>
+
+<ui:composition template="WEB-INF/template/template.xhtml">
+
+    <ui:define name="content">
+        <f:view>
+            <h:form id="mainForm">
+
+                <p:dataTable id="gamesTable" value="#{games.allGames}" var="g">
+                    <p:column>
+                        <f:facet name="header">Game Title</f:facet>
+                        #{g.title}<t/>
+                    </p:column>
+
+                    <p:column>
+                        <f:facet name="header">Publisher</f:facet>
+                        #{g.publisher}<t/>
+                    </p:column>
+
+                    <p:column>
+                        <f:facet name="header">Release Year</f:facet>
+                        #{g.releaseYear}<t/>
+                    </p:column>
+
+                    <p:column>
+                        <f:facet name="header">Genre</f:facet>
+                        #{g.genre}<t/>
+                    </p:column>
+
+                    <p:column>
+                        <f:facet name="header">Platform</f:facet>
+                        #{g.platform}<t/>
+                    </p:column>
+
+                    <p:column>
+                        <p:commandButton value="Details" update=":mainForm:detailContent"   process="@this" actionListener="#{games.setGameOnTable(g)}" oncomplete="PF('detailsDialog').show();" />
+                    </p:column>
+
+                    <p:column>
+                        <p:commandButton value="Delete" update=":mainForm:gamesTable" process="@this" actionListener="#{games.deleteGameFromUi(g)}" />
+                    </p:column>
+                    <p:column>
+                        <p:commandButton value="Edit" update=":mainForm:editGameDialog" process="@this" actionListener="#{games.updateGameOnUi(g)}" oncomplete="PF('editGameDialog').show();"/>
+                    </p:column>
+                    <p:column>
+                        <p:commandButton value="Create Tournament"
+                                         icon="pi pi-trophy"
+                                         styleClass="ui-button-success"
+                                         update=":mainForm:addTournamentContent"
+                                         process="@this"
+                                         actionListener="#{games.prepareTournament(g)}"
+                                         oncomplete="PF('addTournamentDialog').show();" />
+                    </p:column>
+                </p:dataTable>
+
+                <br/>
+                <br/>
+
+                <p:commandButton value="Add Game" process="@this" update=":mainForm:addGameDialog" actionListener="#{games.clearGameOnUi()}" oncomplete="PF('addGameDialog').show();" />
+
+                <ui:include src="gameWindows/addGame.xhtml" />
+
+                <ui:include src="gameWindows/editGame.xhtml" />
+
+                <ui:include src="gameWindows/gameDetails.xhtml" />
+
+                <ui:include src="gameWindows/addTournament.xhtml" />
+
+            </h:form>
+        </f:view>
+    </ui:define>
+
+</ui:composition>
+
+</html>
